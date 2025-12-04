@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Questionnaire - LookCircuit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' }
+        // Load saved theme IMMEDIATELY to prevent flash
+        if (localStorage.getItem('theme') === 'dark') { document.documentElement.classList.add('dark'); }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 dark:bg-slate-900 min-h-screen transition-colors">
+    <nav class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <span
+                    class="flex items-center text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">LookCircuit</span>
+                <div class="flex items-center space-x-6">
+                    <a href="/fashion_questionnaire"
+                        class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition-colors"
+                        data-text-roll data-center>Style Quiz</a>
+                    <button id="theme-toggle-btn" type="button"
+                        class="w-8 h-8 rounded-full bg-black dark:bg-white p-0 transition-all duration-300 active:scale-95 hover:scale-110"
+                        aria-label="Toggle theme">
+                        <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g id="theme-icon-group" style="transform-origin: center;">
+                                <path
+                                    d="M120 67.5C149.25 67.5 172.5 90.75 172.5 120C172.5 149.25 149.25 172.5 120 172.5"
+                                    fill="white" class="dark:fill-black" />
+                                <path d="M120 67.5C90.75 67.5 67.5 90.75 67.5 120C67.5 149.25 90.75 172.5 120 172.5"
+                                    fill="black" class="dark:fill-white" />
+                            </g>
+                            <path id="theme-icon-path" style="transform-origin: center;"
+                                d="M120 3.75C55.5 3.75 3.75 55.5 3.75 120C3.75 184.5 55.5 236.25 120 236.25C184.5 236.25 236.25 184.5 236.25 120C236.25 55.5 184.5 3.75 120 3.75ZM120 214.5V172.5C90.75 172.5 67.5 149.25 67.5 120C67.5 90.75 90.75 67.5 120 67.5V25.5C172.5 25.5 214.5 67.5 214.5 120C214.5 172.5 172.5 214.5 120 214.5Z"
+                                fill="white" class="dark:fill-black" />
+                        </svg>
+                    </button>
+                    <a href="/wardrobe"
+                        class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition-colors"
+                        data-text-roll data-center>Digital Wardrobe</a>
+                    <a href="/profile"
+                        class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition-colors"
+                        data-text-roll data-center>Profile</a>
+                    <a href="/logout"
+                        class="text-slate-600 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 font-medium transition-colors"
+                        data-text-roll data-center>Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-3xl mx-auto px-4 py-12">
+        <div
+            class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 border border-slate-100 dark:border-slate-700 transition-colors">
+            <h1 class="text-3xl font-bold text-center mb-8 text-slate-900 dark:text-white">Style Questionnaire</h1>
+            <p class="text-center text-slate-600 dark:text-slate-400 mb-8">Help us understand your preferences to
+                provide better recommendations.</p>
+
+            <form action="/fashion_questionnaire" method="POST" class="space-y-6">
+                <div>
+                    <label class="block font-medium text-slate-700 dark:text-slate-300 mb-2">Lifestyle</label>
+                    <select name="lifestyle" required
+                        class="w-full p-3 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                        <option value="active">Active</option>
+                        <option value="professional">Professional</option>
+                        <option value="casual">Casual</option>
+                        <option value="creative">Creative</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-medium text-slate-700 dark:text-slate-300 mb-2">Preferred Fit</label>
+                    <select name="clothing_fit" required
+                        class="w-full p-3 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                        <option value="fitted">Fitted</option>
+                        <option value="relaxed">Relaxed</option>
+                        <option value="oversized">Oversized</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-medium text-slate-700 dark:text-slate-300 mb-2">Budget Per Item</label>
+                    <select name="budget_per_item" required
+                        class="w-full p-3 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                        <option value="budget">Budget ($0-$50)</option>
+                        <option value="moderate">Moderate ($50-$150)</option>
+                        <option value="premium">Premium ($150+)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-medium text-slate-700 dark:text-slate-300 mb-2">Fashion Risk Level</label>
+                    <select name="fashion_risk" required
+                        class="w-full p-3 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                        <option value="conservative">Conservative</option>
+                        <option value="moderate">Moderate</option>
+                        <option value="adventurous">Adventurous</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-medium text-slate-700 dark:text-slate-300 mb-2">Work Environment</label>
+                    <select name="work_environment" required
+                        class="w-full p-3 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                        <option value="office">Office</option>
+                        <option value="creative">Creative</option>
+                        <option value="remote">Remote</option>
+                        <option value="outdoor">Outdoor</option>
+                    </select>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors shadow-lg hover:shadow-xl">
+                    Get My Recommendations
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/theme-toggle.js') }}"></script>
+</body>
+
+</html>

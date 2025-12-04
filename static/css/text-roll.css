@@ -1,0 +1,84 @@
+/**
+ * Text Roll Animation Styles
+ */
+
+.text-roll {
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+}
+
+.text-roll-wrapper {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  line-height: 1;
+  height: 1em;
+  vertical-align: middle;
+}
+
+.text-roll-top,
+.text-roll-bottom {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.text-roll-bottom {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.text-roll-letter {
+  display: inline-block;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+  will-change: transform;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  font-size: inherit;
+}
+
+/* Special handling for space characters to maintain normal spacing */
+.text-roll-space {
+  display: inline !important;
+  width: auto !important;
+  min-width: 0 !important;
+}
+
+/* Top layer slides up on hover */
+.text-roll:hover .text-roll-top .text-roll-letter {
+  transform: translateY(-100%);
+}
+
+/* Bottom layer starts below and slides to normal position on hover */
+.text-roll-bottom .text-roll-letter {
+  transform: translateY(100%);
+}
+
+.text-roll:hover .text-roll-bottom .text-roll-letter {
+  transform: translateY(0);
+}
+
+/* Optional: Add subtle color change on hover */
+.text-roll:hover .text-roll-bottom .text-roll-letter {
+  color: rgb(99, 102, 241);
+  /* indigo-500 */
+}
+
+.dark .text-roll:hover .text-roll-bottom .text-roll-letter {
+  color: rgb(129, 140, 248);
+  /* indigo-400 */
+}
+
+/* Red color for logout button hover animation */
+a[href="/logout"]:hover .text-roll-bottom .text-roll-letter {
+  color: rgb(220, 38, 38) !important;
+  /* red-600 */
+}
+
+.dark a[href="/logout"]:hover .text-roll-bottom .text-roll-letter {
+  color: rgb(248, 113, 113) !important;
+  /* red-400 */
+}

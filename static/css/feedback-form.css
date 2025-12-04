@@ -1,0 +1,254 @@
+/**
+ * Feedback Form Popover Styles
+ */
+
+.feedback-trigger {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 50;
+    padding: 0.75rem 1.5rem;
+    background: rgb(99, 102, 241);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s;
+}
+
+.feedback-trigger:hover {
+    background: rgb(79, 70, 229);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.feedback-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.feedback-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.feedback-popover {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    width: 364px;
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    z-index: 100;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.dark .feedback-popover {
+    background: rgb(17, 24, 39);
+    border: 1px solid rgb(55, 65, 81);
+}
+
+.feedback-popover.active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: all;
+}
+
+.feedback-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid rgb(229, 231, 235);
+}
+
+.dark .feedback-header {
+    border-bottom-color: rgb(55, 65, 81);
+}
+
+.feedback-title {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: rgb(17, 24, 39);
+}
+
+.dark .feedback-title {
+    color: white;
+}
+
+.feedback-close {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: rgb(107, 114, 128);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.25rem;
+    transition: all 0.2s;
+}
+
+.feedback-close:hover {
+    background: rgb(243, 244, 246);
+    color: rgb(17, 24, 39);
+}
+
+.dark .feedback-close:hover {
+    background: rgb(55, 65, 81);
+    color: white;
+}
+
+.feedback-form {
+    position: relative;
+}
+
+.feedback-textarea {
+    width: 100%;
+    height: 128px;
+    resize: none;
+    padding: 0.75rem;
+    font-size: 0.875rem;
+    border: none;
+    outline: none;
+    border-radius: 0.75rem 0.75rem 0 0;
+    background: white;
+    color: rgb(17, 24, 39);
+}
+
+.dark .feedback-textarea {
+    background: rgb(17, 24, 39);
+    color: white;
+}
+
+.feedback-textarea::placeholder {
+    color: rgb(156, 163, 175);
+}
+
+.feedback-footer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 3rem;
+    padding: 0 0.625rem;
+}
+
+.feedback-separator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgb(229, 231, 235);
+}
+
+.dark .feedback-separator {
+    background: rgb(55, 65, 81);
+}
+
+.feedback-cutout {
+    position: absolute;
+    top: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+}
+
+.feedback-cutout-left {
+    left: 0;
+    transform: translate(-1.5px, -50%);
+}
+
+.feedback-cutout-right {
+    right: 0;
+    transform: translate(1.5px, -50%) rotate(180deg);
+}
+
+.feedback-submit {
+    width: 100%;
+    padding: 0.5rem 1rem;
+    background: rgb(99, 102, 241);
+    color: white;
+    border: none;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.feedback-submit:hover:not(:disabled) {
+    background: rgb(79, 70, 229);
+}
+
+.feedback-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.feedback-spinner {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.feedback-success {
+    padding: 2rem;
+    text-align: center;
+}
+
+.feedback-success-icon {
+    width: 3rem;
+    height: 3rem;
+    margin: 0 auto 1rem;
+    background: rgb(34, 197, 94);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.feedback-success-title {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: rgb(17, 24, 39);
+}
+
+.dark .feedback-success-title {
+    color: white;
+}
+
+.feedback-success-description {
+    font-size: 0.875rem;
+    color: rgb(107, 114, 128);
+}
+
+.dark .feedback-success-description {
+    color: rgb(156, 163, 175);
+}
